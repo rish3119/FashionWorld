@@ -1,0 +1,11 @@
+{
+  "name": "FashionWorld-db",
+  "version": "1.0.0",
+  "description": "Deployment for FashionWorld database",
+  "scripts": {
+    "deploy": "node node_modules/@sap/hdi-deploy/deploy.js --exit"
+  },
+  "dependencies": {
+    "@sap/hdi-deploy": "^5.7.0"
+  }
+}

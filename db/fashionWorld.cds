@@ -29,8 +29,7 @@ entity Fashion_Items {
         isAvailable : Flag;
 }
 
-view YC_FaishonWorld as
-    select from Fashion_Items as fItem {
+view YC_FaishonWorld as select from Fashion_Items as fItem {
 
         fItem.fashionType.section.id          as sectionId,
         fItem.fashionType.section.name        as sectionName,
@@ -60,5 +59,4 @@ view YC_FaishonWorld as
             else 'Low-Range'
         end                                   as priceRange  : String(10)
     }
-    where
-        fItem.isAvailable = 'X';
+    where fItem.isAvailable = 'X';

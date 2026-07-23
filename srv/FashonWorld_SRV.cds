@@ -18,7 +18,7 @@ annotate fashionWorld.Fashion_Items with @UI: {
     }
 };
 
-// Line Item
+// Line Item Info
 annotate fashionWorld.Fashion_Items with @UI: {
     LineItem: [
         {Value: fashionType.section.name},
@@ -31,7 +31,7 @@ annotate fashionWorld.Fashion_Items with @UI: {
     ]
 };
 
-// Facets
+// Facets Info
 annotate fashionWorld.Fashion_Items with @UI: {
     Facets: [{
         $Type : 'UI.CollectionFacet',
@@ -43,7 +43,7 @@ annotate fashionWorld.Fashion_Items with @UI: {
     }]
 };
 
-// Field Group
+// Field Group Info
 annotate fashionWorld.Fashion_Items with @UI: {
     FieldGroup #ItemDetails: {
         Data: [

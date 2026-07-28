@@ -27,8 +27,7 @@ entity Fashion_Items {
     price : String(10) @(title : 'Price');
     currency : Currency @(title : 'Currency');
     isAvailable : Flag @(title : 'Is Available');
-}
-
+};
 
 view YC_FaishonWorld as select from Fashion_Items as fItem {
 

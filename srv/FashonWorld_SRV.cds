@@ -49,6 +49,15 @@ annotate fashionWorld.Fashion_Items with @UI: {Facets: [
         }]
     },
     
+{
+        $Type : 'UI.CollectionFacet',
+        ID    : '2',
+        Label : 'Fashion Item',
+        Facets: [{
+            $Type : 'UI.ReferenceFacet',
+            Target: '@UI.FieldGroup#FItem'
+        }]
+    }
 ]};
 
 // Field Group Info

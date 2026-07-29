@@ -1,10 +1,51 @@
 using app.fashionWorld from '../db/fashionWorld';
 
-service FashionWorld_SRV {
-    entity Sections         as projection on fashionWorld.Sections;
-    entity Fashion_Types    as projection on fashionWorld.Fashion_Types;
-    entity Fashion_Items    as projection on fashionWorld.Fashion_Items;
-    entity srv_FashionWorld as projection on fashionWorld.YC_FaishonWorld;
+service FashionWorld_SRV @(require: 'authenticated-user') {
+    entity Sections @(restrict: [
+        {
+            grant: ['*'],
+            to   : 'FashionWorldAdmin',
+
+        },
+        {
+            grant: ['READ'],
+            to   : 'FaishonWorldRead'
+        }
+    ])  as projection on fashionWorld.Sections;
+
+    entity Fashion_Types @(restrict: [{
+        grant: [
+            'WRITE',
+            'UPDATE',
+            'DELETE',
+        ],
+        to   : 'FashionWorlditem',
+        WHERE: 'Fashion_Item = "item"'
+
+    }]) as projection on fashionWorld.Fashion_Types;
+
+    entity Fashion_Items @(restrict: [{
+        grant: [
+            'WRITE',
+            'UPDATE',
+            'DELETE',
+        ],
+        to   : 'FashionWorlditem',
+        WHERE: 'Fashion_Item = "item"'
+
+    }]) as projection on fashionWorld.Fashion_Items;
+
+    entity srv_FashionWorld @(restrict: [
+        {
+            grant: ['*'],
+            to   : 'FashionWorldAdmin',
+
+        },
+        {
+            grant: ['READ'],
+            to   : 'FaishonWorldRead'
+        }
+    ])  as projection on fashionWorld.YC_FaishonWorld;
 }
 
 // Header Info
@@ -48,8 +89,8 @@ annotate fashionWorld.Fashion_Items with @UI: {Facets: [
             Target: '@UI.FieldGroup#TypeSection'
         }]
     },
-    
-{
+
+    {
         $Type : 'UI.CollectionFacet',
         ID    : '2',
         Label : 'Fashion Item',

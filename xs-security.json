@@ -3,40 +3,49 @@
   "tenant-mode": "dedicated",
   "description": "Security profile of FashionWorld application",
   "scopes": [
-    {
-      "name": "uaa.user",
-      "description": "UAA"
-    },
-    {
-      "name": "$XSAPPNAME.FashionWorldAdmin",
-      "description": "Admin scope for FashionWorld"
-    },
-    {
-      "name": "$XSAPPNAME.FashionWorldRead",
-      "description": "Read scope for FashionWorld"
-    }
+    { "name": "uaa.user", "description": "UAA" },
+    { "name": "$XSAPPNAME.FashionWorldAdmin", "description": "Admin scope" },
+    { "name": "$XSAPPNAME.FashionWorldRead", "description": "Read scope" },
+    { "name": "$XSAPPNAME.FashionWorldItemA", "description": "ItemA scope" },
+    { "name": "$XSAPPNAME.FashionWorldItemB", "description": "ItemB scope" },
+    { "name": "$XSAPPNAME.FashionWorldAdminW", "description": "AdminW scope" },
+    { "name": "$XSAPPNAME.FashionWorldReadV", "description": "ReadV scope" }
   ],
   "role-templates": [
     {
       "name": "Token_Exchange",
       "description": "UAA",
-      "scope-references": [
-        "uaa.user"
-      ]
+      "scope-references": ["uaa.user"]
     },
     {
       "name": "FashionWorldAdmin",
-      "description": "Admin role template",
-      "scope-references": [
-        "$XSAPPNAME.FashionWorldAdmin"
-      ]
+      "description": "Admin role",
+      "scope-references": ["$XSAPPNAME.FashionWorldAdmin"]
     },
     {
       "name": "FashionWorldRead",
-      "description": "Read role template",
-      "scope-references": [
-        "$XSAPPNAME.FashionWorldRead"
-      ]
+      "description": "Read role",
+      "scope-references": ["$XSAPPNAME.FashionWorldRead"]
+    },
+    {
+      "name": "FashionWorldItemA",
+      "description": "ItemA role",
+      "scope-references": ["$XSAPPNAME.FashionWorldItemA"]
+    },
+    {
+      "name": "FashionWorldItemB",
+      "description": "ItemB role",
+      "scope-references": ["$XSAPPNAME.FashionWorldItemB"]
+    },
+    {
+      "name": "FashionWorldAdminW",
+      "description": "AdminW role",
+      "scope-references": ["$XSAPPNAME.FashionWorldAdminW"]
+    },
+    {
+      "name": "FashionWorldReadV",
+      "description": "ReadV role",
+      "scope-references": ["$XSAPPNAME.FashionWorldReadV"]
     }
   ],
   "attributes": []

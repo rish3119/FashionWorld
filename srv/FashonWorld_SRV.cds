@@ -19,7 +19,7 @@ service FashionWorld_SRV @(require: 'authenticated-user') {
             'UPDATE',
             'DELETE',
         ],
-        to   : 'FashionWorlditem',
+        to   : 'FashionWorlditemA',
         WHERE: 'Fashion_Item = "item"'
 
     }]) as projection on fashionWorld.Fashion_Types;
@@ -30,7 +30,7 @@ service FashionWorld_SRV @(require: 'authenticated-user') {
             'UPDATE',
             'DELETE',
         ],
-        to   : 'FashionWorlditem',
+        to   : 'FashionWorlditemB',
         WHERE: 'Fashion_Item = "item"'
 
     }]) as projection on fashionWorld.Fashion_Items;
@@ -38,12 +38,12 @@ service FashionWorld_SRV @(require: 'authenticated-user') {
     entity srv_FashionWorld @(restrict: [
         {
             grant: ['*'],
-            to   : 'FashionWorldAdmin',
+            to   : 'FashionWorldAdminW',
 
         },
         {
             grant: ['READ'],
-            to   : 'FaishonWorldRead'
+            to   : 'FaishonWorldReadV'
         }
     ])  as projection on fashionWorld.YC_FaishonWorld;
 }

@@ -30,33 +30,25 @@ entity Fashion_Items {
 };
 
 view YC_FaishonWorld as select from Fashion_Items as fItem {
+    fItem.fashionType.section.id          as sectionId,
+    fItem.fashionType.section.name        as sectionName,
+    fItem.fashionType.section.description as sectionDesc,
+    fItem.fashionType.id                  as fashionTypeId,
+    fItem.fashionType.typename            as fashionTypeName,
+    fItem.fashionType.description         as fashionTypeDesc,
+    fItem.id                              as fashionItemId,
+    fItem.itemname                        as fashionItemName,
+    fItem.brand                           as brand,
+    fItem.size                            as size,
+    fItem.material                        as material,
+    fItem.price                           as price,
+    fItem.currency                        as currency,
+    concat(fItem.brand, concat(' ', fItem.itemname)) as itemDetails : String(50),
+    case
+        when fItem.price >= 500 then 'Premium'
+        when fItem.price >= 100 and fItem.price < 500 then 'Mid-Range'
+        else 'Low-Range'
+    end as priceRange : String(10)
+}
+where fItem.isAvailable = 'Y';   // adjust to match your Flag default
 
-        fItem.fashionType.section.id          as sectionId,
-        fItem.fashionType.section.name        as sectionName,
-        fItem.fashionType.section.description as sectionDesc,
-        fItem.fashionType.id                  as fashionTypeId,
-        fItem.fashionType.typename            as fashionTypeName,
-        fItem.fashionType.description         as fashionTypeDesc,
-        fItem.id                              as fashionItemId,
-        fItem.itemname                        as fashionItemName,
-        fItem.brand                           as brand,
-        //fItem.isAvailable                     as Available,
-        fItem.size                            as size,
-        fItem.material                        as material,
-        fItem.price                           as price,
-        fItem.currency                        as currency,
-        concat(
-            fItem.brand, concat(
-                ' ', fItem.itemname
-            )
-        )                                     as itemDetails : String(50),
-        case
-            when fItem.price >= 500
-                 then 'Premium'
-            when fItem.price >= 100
-                 and fItem.price < 500
-                 then 'Mid-Range'
-            else 'Low-Range'
-        end                                   as priceRange  : String(10)
-    }
-    where fItem.isAvailable = 'X';

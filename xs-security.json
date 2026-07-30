@@ -1,11 +1,19 @@
 {
   "xsappname": "fashionworld",
   "tenant-mode": "dedicated",
-  "description": "Security profile of called application",
+  "description": "Security profile of FashionWorld application",
   "scopes": [
     {
       "name": "uaa.user",
       "description": "UAA"
+    },
+    {
+      "name": "$XSAPPNAME.FashionWorldAdmin",
+      "description": "Admin scope for FashionWorld"
+    },
+    {
+      "name": "$XSAPPNAME.FashionWorldRead",
+      "description": "Read scope for FashionWorld"
     }
   ],
   "role-templates": [
@@ -14,6 +22,20 @@
       "description": "UAA",
       "scope-references": [
         "uaa.user"
+      ]
+    },
+    {
+      "name": "FashionWorldAdmin",
+      "description": "Admin role template",
+      "scope-references": [
+        "$XSAPPNAME.FashionWorldAdmin"
+      ]
+    },
+    {
+      "name": "FashionWorldRead",
+      "description": "Read role template",
+      "scope-references": [
+        "$XSAPPNAME.FashionWorldRead"
       ]
     }
   ],

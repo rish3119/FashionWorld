@@ -43,7 +43,7 @@ service FashionWorld_SRV @(require: 'authenticated-user') {
     ])  as projection on fashionWorld.YC_FaishonWorld;
 
 }
-@odarta.draft.enable
+@odata.draft.enable
 // Example annotation corrections
 annotate fashionWorld.Fashion_Items with @UI: {
     HeaderInfo     : {
